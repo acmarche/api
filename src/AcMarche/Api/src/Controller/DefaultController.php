@@ -1,0 +1,69 @@
+<?php
+
+namespace AcMarche\Api\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\Cache\CacheInterface;
+use Symfony\Contracts\Cache\ItemInterface;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
+
+class DefaultController extends AbstractController
+{
+    public function __construct(
+        #[Autowire(env: 'BOTTIN_URL')]
+        private readonly string $baseUrl,
+        private readonly HttpClientInterface $httpClient,
+        private readonly CacheInterface $cache,
+    ) {}
+
+    #[Route(path: '/', name: 'api_home')]
+    public function index(): Response
+    {
+        return $this->render(
+            '@AcMarcheApi/default/index.html.twig',
+            [
+
+            ],
+        );
+    }
+
+    #[Route(path: '/rues', name: 'rues')]
+    public function rues(): JsonResponse
+    {
+        //bundle AcMarche\Icar pas encore porte
+        return new JsonResponse(
+            ['error' => 'Bundle AcMarche\\Icar pas encore porte'],
+            Response::HTTP_NOT_IMPLEMENTED,
+        );
+    }
+
+    #[Route(path: '/fiches/category/{id}', methods: ['GET'], format: 'json')]
+    public function cats(int|string $id): JsonResponse
+    {
+        $id = (int) $id;
+        return $this->cache->get(
+            'cat-'.$id.time(),
+            function (ItemInterface $item) use ($id) {
+                $item->expiresAfter(18000);
+                $url = $this->baseUrl.'/bottin/fiches/category/'.$id;
+
+                return $this->json($this->execute($url));
+            },
+        );
+    }
+
+    private function execute(string $url): array
+    {
+        $request = $this->httpClient->request("GET", $url);
+        $content = json_decode($request->getContent(), true, 512, JSON_THROW_ON_ERROR);
+        if (!$content) {
+            return ['error' => 1, 'message' => 'Erreur'];
+        }
+
+        return $content;
+    }
+}

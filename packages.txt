@@ -1,0 +1,24 @@
+ii  php-common                         2:93                           all          Common files for PHP packages
+ii  php8.2-apcu                        5.1.22+4.0.11-2                amd64        APC User Cache for PHP
+ii  php8.2-bcmath                      8.2.26-1~deb12u1               amd64        Bcmath module for PHP
+ii  php8.2-cli                         8.2.26-1~deb12u1               amd64        command-line interpreter for the PHP scripting language
+ii  php8.2-common                      8.2.26-1~deb12u1               amd64        documentation, examples and common module for PHP
+ii  php8.2-curl                        8.2.26-1~deb12u1               amd64        CURL module for PHP
+ii  php8.2-fpm                         8.2.26-1~deb12u1               amd64        server-side, HTML-embedded scripting language (FPM-CGI binary)
+ii  php8.2-gd                          8.2.26-1~deb12u1               amd64        GD module for PHP
+ii  php8.2-igbinary                    3.2.13-1                       amd64        igbinary PHP serializer
+ii  php8.2-imagick                     3.7.0-4                        amd64        Provides a wrapper to the ImageMagick library
+ii  php8.2-imap                        8.2.26-1~deb12u1               amd64        IMAP module for PHP
+ii  php8.2-intl                        8.2.26-1~deb12u1               amd64        Internationalisation module for PHP
+ii  php8.2-ldap                        8.2.26-1~deb12u1               amd64        LDAP module for PHP
+ii  php8.2-mbstring                    8.2.26-1~deb12u1               amd64        MBSTRING module for PHP
+ii  php8.2-mysql                       8.2.26-1~deb12u1               amd64        MySQL module for PHP
+ii  php8.2-opcache                     8.2.26-1~deb12u1               amd64        Zend OpCache module for PHP
+ii  php8.2-pgsql                       8.2.26-1~deb12u1               amd64        PostgreSQL module for PHP
+ii  php8.2-phpdbg                      8.2.26-1~deb12u1               amd64        server-side, HTML-embedded scripting language (PHPDBG binary)
+ii  php8.2-readline                    8.2.26-1~deb12u1               amd64        readline module for PHP
+ii  php8.2-redis                       5.3.7+4.3.0-3                  amd64        PHP extension for interfacing with Redis
+ii  php8.2-soap                        8.2.26-1~deb12u1               amd64        SOAP module for PHP
+ii  php8.2-xml                         8.2.26-1~deb12u1               amd64        DOM, SimpleXML, XML, and XSL module for PHP
+ii  php8.2-xmlrpc                      3:1.0.0~rc3-6                  amd64        XML-RPC servers and clients functions for PHP
+ii  php8.2-zip                         8.2.26-1~deb12u1               amd64        Zip module for PHP

@@ -1,0 +1,18 @@
+<table class="table table-bordered">
+    <thead>
+    <tr>
+        <th>Label</th>
+        <th>Valeur</th>
+        <th>Couleur</th>
+    </tr>
+    </thead>
+    {% for belAqi in indices %}
+        <tr>
+            <td>{{ belAqi.label }}</td>
+            <td>{{ belAqi.value }}</td>
+            <td>
+                {% include '@AcMarcheIssep/station/_color.html.twig' %}
+            </td>
+        </tr>
+    {% endfor %}
+</table>
